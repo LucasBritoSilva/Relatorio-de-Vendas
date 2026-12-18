@@ -1,8 +1,9 @@
 import pyautogui
 import time
 import pandas
+import pyperclip
 
-from config_local import caminho, link
+from config_local import caminho, destinatario, link
 
 pyautogui.PAUSE = 0.5
 
@@ -35,3 +36,37 @@ qtde_produtos = tabela["Quantidade"].sum()
 
 print(faturamento)
 print(qtde_produtos)
+
+pyautogui.hotkey("ctrl", "t")
+
+pyautogui.write("http://mail.google.com/")
+pyautogui.press("enter")
+time.sleep(8)
+
+pyautogui.click(x=44, y=226)
+time.sleep(6)
+
+pyautogui.write(destinatario)
+pyautogui.press("tab")
+pyautogui.press("tab")
+
+pyperclip.copy("Relatório de Vendas")
+pyautogui.hotkey("ctrl", "v")
+pyautogui.press("tab")
+
+texto = f"""
+Prezados,
+
+Segue o relatório de vendas de hoje.
+
+Faturamento: R${faturamento:,.2f}
+Quantidade de produtos vendidos: {qtde_produtos:,}
+
+Qualquer dúvida estou à disposição.
+Abs,
+Lucas Brito
+"""
+pyperclip.copy(texto)
+pyautogui.hotkey("ctrl", "v")
+
+pyautogui.click(x=1147, y=1016)
