@@ -29,3 +29,9 @@ time.sleep(3)
 tabela = pandas.read_excel(caminho)
 
 print(tabela)
+
+faturamento = tabela["Valor Final"].sum()
+qtde_produtos = tabela["Quantidade"].sum()
+
+print(faturamento)
+print(qtde_produtos)
